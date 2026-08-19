@@ -1,0 +1,25 @@
+{% extends 'students/base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-info text-white">
+                <h4 class="card-title mb-0">Student Details</h4>
+            </div>
+            <div class="card-body">
+                <p><strong>Full Name:</strong> {{ student.name }}</p>
+                <p><strong>Favorite Subject:</strong> {{ student.favorite_subject }}</p>
+                <p><strong>Birth Date:</strong> {{ student.birth_date }}</p>
+            </div>
+            <div class="card-footer d-flex justify-content-between">
+                <a href="{% url 'student_list' %}" class="btn btn-secondary">Back to List</a>
+                <div>
+                    <a href="{% url 'student_update' student.pk %}" class="btn btn-warning">Edit</a>
+                    <a href="{% url 'student_delete' student.pk %}" class="btn btn-danger">Delete</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
